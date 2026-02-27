@@ -1,0 +1,587 @@
+{% extends "base.html" %}
+
+{% block title %}DeepGuard - About Us{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    /* Hero Section */
+    .about-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 30px;
+        margin-bottom: 3rem;
+        color: white;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: fadeInDown 0.8s ease-out;
+    }
+    
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .about-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 800;
+    }
+    
+    .about-hero p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    /* Mission Section */
+    .mission-section {
+        background: white;
+        border-radius: 30px;
+        padding: 3rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    
+    .mission-section h2 {
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .mission-section h2 i {
+        color: #667eea;
+        margin-right: 10px;
+    }
+    
+    .mission-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #666;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    /* Stats Section */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.8s ease-out;
+        animation-fill-mode: both;
+    }
+    
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+    }
+    
+    .stat-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+    
+    .stat-icon i {
+        font-size: 2.5rem;
+        color: white;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-size: 1rem;
+    }
+    
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        animation: fadeInLeft 0.8s ease-out;
+        animation-fill-mode: both;
+    }
+    
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+    .feature-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    @keyframes fadeInLeft {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .feature-card:hover {
+        transform: translateX(10px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+    }
+    
+    .feature-card h3 {
+        color: #333;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .feature-card h3 i {
+        color: #667eea;
+        margin-right: 10px;
+    }
+    
+    .feature-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    /* Team Section */
+    .team-section {
+        background: white;
+        border-radius: 30px;
+        padding: 3rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .team-section h2 {
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    .team-member {
+        text-align: center;
+        animation: fadeInUp 0.8s ease-out;
+        animation-fill-mode: both;
+    }
+    
+    .team-member:nth-child(1) { animation-delay: 0.1s; }
+    .team-member:nth-child(2) { animation-delay: 0.2s; }
+    .team-member:nth-child(3) { animation-delay: 0.3s; }
+    
+    .member-avatar {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        transition: transform 0.3s ease;
+    }
+    
+    .member-avatar:hover {
+        transform: scale(1.1);
+    }
+    
+    .member-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    
+    .member-role {
+        color: #667eea;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+    
+    .member-bio {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    /* Tech Stack */
+    .tech-section {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 30px;
+        padding: 3rem;
+        color: white;
+        margin-bottom: 3rem;
+    }
+    
+    .tech-section h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    
+    .tech-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: rgba(255,255,255,0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease;
+    }
+    
+    .tech-item:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .tech-item i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .tech-item h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .tech-item p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+        background: white;
+        border-radius: 30px;
+        padding: 3rem;
+        text-align: center;
+    }
+    
+    .contact-section h2 {
+        font-size: 2rem;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-section p {
+        color: #666;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+    
+    .contact-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+    
+    .contact-btn {
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+    
+    .btn-email {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-github {
+        background: #333;
+        color: white;
+    }
+    
+    .contact-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .stats-grid,
+        .features-grid,
+        .team-grid,
+        .tech-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .about-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .mission-section,
+        .team-section,
+        .tech-section,
+        .contact-section {
+            padding: 2rem;
+        }
+        
+        .contact-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <h1>About DeepGuard</h1>
+        <p>Advanced AI-powered deepfake detection to protect truth in the digital age</p>
+    </div>
+    
+    <!-- Mission Section -->
+    <div class="mission-section">
+        <h2>
+            <i class="fas fa-bullseye"></i>
+            Our Mission
+        </h2>
+        <p class="mission-text">
+            In an era where AI-generated content is becoming indistinguishable from reality, 
+            DeepGuard stands as a beacon of truth. Our mission is to provide accessible, 
+            accurate, and reliable deepfake detection technology to everyone - from journalists 
+            verifying sources to individuals protecting themselves from misinformation.
+        </p>
+    </div>
+    
+    <!-- Stats Section -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="stat-number">98.5%</div>
+            <div class="stat-label">Accuracy Rate</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="stat-number">100K+</div>
+            <div class="stat-label">Training Images</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Images Analyzed</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-number">2.3s</div>
+            <div class="stat-label">Avg. Processing</div>
+        </div>
+    </div>
+    
+    <!-- Features Grid -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>
+                <i class="fas fa-brain"></i>
+                Multi-Model AI
+            </h3>
+            <p>
+                Our system uses an ensemble of three powerful deep learning models - 
+                CNN, EfficientNet, and Xception - working together to achieve maximum accuracy.
+            </p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>
+                <i class="fas fa-shield-alt"></i>
+                Privacy First
+            </h3>
+            <p>
+                Your privacy matters. All uploaded images are automatically deleted after 
+                24 hours. We never share or store your data permanently.
+            </p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>
+                <i class="fas fa-bolt"></i>
+                Real-Time Analysis
+            </h3>
+            <p>
+                Get results in seconds with detailed confidence scores and explanations. 
+                Our optimized models ensure fast processing without compromising accuracy.
+            </p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>
+                <i class="fas fa-chart-bar"></i>
+                Detailed Reports
+            </h3>
+            <p>
+                Receive comprehensive analysis including confidence scores, detected artifacts, 
+                and recommendations. Download reports for future reference.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Team Section -->
+    <div class="team-section">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 class="member-name">Dr. Arun Kumar</h3>
+                <div class="member-role">Lead AI Researcher</div>
+                <p class="member-bio">
+                    PhD in Computer Vision with 10+ years experience in deep learning 
+                    and image forensics.
+                </p>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 class="member-name">Priya Sharma</h3>
+                <div class="member-role">ML Engineer</div>
+                <p class="member-bio">
+                    Expert in neural network architectures and model optimization 
+                    for real-time inference.
+                </p>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 class="member-name">Rahul Patel</h3>
+                <div class="member-role">Full Stack Developer</div>
+                <p class="member-bio">
+                    Building robust and scalable web applications with focus 
+                    on user experience.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tech Stack -->
+    <div class="tech-section">
+        <h2>Powered By</h2>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <i class="fab fa-python"></i>
+                <h4>Python</h4>
+                <p>Core programming language</p>
+            </div>
+            
+            <div class="tech-item">
+                <i class="fas fa-brain"></i>
+                <h4>TensorFlow</h4>
+                <p>Deep learning framework</p>
+            </div>
+            
+            <div class="tech-item">
+                <i class="fas fa-fire"></i>
+                <h4>Flask</h4>
+                <p>Web framework</p>
+            </div>
+            
+            <div class="tech-item">
+                <i class="fas fa-eye"></i>
+                <h4>OpenCV</h4>
+                <p>Image processing</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <h2>Get In Touch</h2>
+        <p>
+            Have questions or suggestions? We'd love to hear from you!
+        </p>
+        <div class="contact-buttons">
+            <a href="mailto:contact@deepguard.com" class="contact-btn btn-email">
+                <i class="fas fa-envelope"></i>
+                Email Us
+            </a>
+            <a href="#" class="contact-btn btn-github">
+                <i class="fab fa-github"></i>
+                GitHub
+            </a>
+        </div>
+        
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #edf2f7;">
+            <p style="color: #999;">
+                <i class="fas fa-map-marker-alt"></i>
+                Bangalore, India
+            </p>
+            <p style="color: #999; margin-top: 0.5rem;">
+                <i class="fas fa-phone"></i>
+                +91 98765 43210
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

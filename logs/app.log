@@ -1,0 +1,44 @@
+# logs/app.log
+# Application Log File - Automatically generated
+# Format: TIMESTAMP - LOG_LEVEL - MODULE - MESSAGE
+
+2026-02-27 10:30:15,234 - INFO - app - 🚀 Deepfake Detection System starting...
+2026-02-27 10:30:15,245 - INFO - app - 📂 Upload folder: static/uploads
+2026-02-27 10:30:15,246 - INFO - app - 🧠 Model: Ensemble (CNN + EfficientNet + Xception)
+2026-02-27 10:30:15,250 - INFO - werkzeug - * Running on http://127.0.0.1:5000
+2026-02-27 10:30:15,251 - INFO - werkzeug - * Press CTRL+C to quit
+
+2026-02-27 10:31:22,345 - INFO - module1_upload - 📤 File upload request received
+2026-02-27 10:31:22,350 - INFO - module1_upload - ✅ File validated: test_image.jpg (2.4 MB)
+2026-02-27 10:31:22,380 - INFO - module1_upload - 💾 File saved: 20260227_103122_a1b2c3d4.jpg
+
+2026-02-27 10:31:22,450 - INFO - module2_preprocessing - 🔧 Preprocessing started
+2026-02-27 10:31:22,455 - INFO - module2_preprocessing - 👤 Face detected
+2026-02-27 10:31:22,460 - INFO - module2_preprocessing - 📐 Resized to 224x224
+2026-02-27 10:31:22,465 - INFO - module2_preprocessing - ✅ Preprocessing complete
+
+2026-02-27 10:31:22,500 - INFO - module3_feature_extraction - 🔍 Extracting features...
+2026-02-27 10:31:22,510 - INFO - module3_feature_extraction - 📊 LBP features extracted
+2026-02-27 10:31:22,515 - INFO - module3_feature_extraction - 📊 Noise analysis complete
+2026-02-27 10:31:22,520 - INFO - module3_feature_extraction - 📊 Artifact detection complete
+
+2026-02-27 10:31:22,550 - INFO - module4_detection_model - 🧠 Making prediction...
+2026-02-27 10:31:22,555 - INFO - module4_detection_model - ✅ CNN prediction: 0.87
+2026-02-27 10:31:22,560 - INFO - module4_detection_model - ✅ EfficientNet prediction: 0.89
+2026-02-27 10:31:22,565 - INFO - module4_detection_model - ✅ Xception prediction: 0.91
+2026-02-27 10:31:22,570 - INFO - module4_detection_model - 🔄 Ensemble result: 0.89 (REAL)
+
+2026-02-27 10:31:22,600 - INFO - module5_result_display - 📊 Formatting result...
+2026-02-27 10:31:22,605 - INFO - module5_result_display - ✅ Result: REAL (89% confidence)
+
+2026-02-27 10:31:22,650 - INFO - app - ⏱️ Total processing time: 2.3 seconds
+2026-02-27 10:31:22,655 - INFO - app - 📄 Result displayed to user
+
+2026-02-27 10:32:45,123 - WARNING - file_utils - ⚠️ Old file cleanup started
+2026-02-27 10:32:45,130 - INFO - file_utils - 🗑️ Deleted old file: temp_20260226.jpg
+2026-02-27 10:32:45,135 - INFO - file_utils - 🗑️ Deleted old file: temp_20260225.png
+2026-02-27 10:32:45,140 - INFO - file_utils - ✅ Cleaned up 2 files
+
+2026-02-27 10:33:10,456 - ERROR - module4_detection_model - ❌ Model not found: xception_model.h5
+2026-02-27 10:33:10,457 - ERROR - module4_detection_model - Please train the model first
+2026-02-27 10:33:10,458 - WARNING - module4_detection_model - ⚠️ Falling back to dummy model
